@@ -51,8 +51,9 @@ class CompletionEngineTest {
         val inScope = CompletionEngine.scopeIdentifiers(kotlinSample, offset)
         assertTrue(inScope.contains("message"))
 
-        val typed = kotlinSample.substring(0, offset) + "mes"
-        val suggestions = CompletionEngine.suggestions(typed, 5, 25, "kotlin")
+        // Replace the trailing `message` with a partial word, so the prefix is `mes`.
+        val typed = kotlinSample.substring(0, offset - "message".length) + "mes"
+        val suggestions = CompletionEngine.suggestions(typed, 5, 18, "kotlin")
         val messageSuggestion = suggestions.firstOrNull { it.label == "message" }
         assertTrue(messageSuggestion != null)
         assertEquals(SuggestionKind.SCOPE, messageSuggestion!!.kind)

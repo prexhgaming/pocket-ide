@@ -27,8 +27,9 @@ class GitSupportTest {
             File(root, "keep.txt").writeText("changed")
             File(root, "remove.txt").delete()
             File(root, "added.txt").writeText("added")
+            // Stage the new file and the deletion, but leave keep.txt's edit unstaged.
             git.add().addFilepattern("added.txt").call()
-            git.add().setUpdate(true).addFilepattern(".").call()
+            git.rm().addFilepattern("remove.txt").call()
 
             val status = git.status().call()
             val (staged, unstaged) = GitStatusMapper.map(status)

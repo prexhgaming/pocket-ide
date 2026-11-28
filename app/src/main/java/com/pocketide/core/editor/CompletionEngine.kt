@@ -303,7 +303,7 @@ object CompletionEngine {
             SnippetTemplate("fun", "function", "fun \${1:name}(\${2:args}) {\n\t\$0\n}"),
             SnippetTemplate("main", "entry point", "fun main() {\n\t\$0\n}"),
             SnippetTemplate("class", "class", "class \${1:Name} {\n\t\$0\n}"),
-            SnippetTemplate("data class", "data class", "data class \${1:Name}(\n\tval \${2:property}: \${3:String}\n)"),
+            SnippetTemplate("data class", "data class", "data class \${1:Name}(\n\tval \${2:property}: \${3:String}\n)\n\n\$0"),
             SnippetTemplate("if", "if statement", "if (\${1:condition}) {\n\t\$0\n}"),
             SnippetTemplate("for", "for loop", "for (\${1:item} in \${2:items}) {\n\t\$0\n}"),
             SnippetTemplate("when", "when expression", "when (\${1:value}) {\n\t\${2:case} -> \$0\n\telse -> Unit\n}"),
