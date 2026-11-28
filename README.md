@@ -57,7 +57,7 @@ the editor with the file-tree drawer open, and the source-control screen under
 - Android 8.0 (API 26) or newer
 - ~40 MB of free storage for the app; projects live in app-private storage
 - No root, no Android SDK, no Git installation on the device
-- Building from source: JDK 17, Android SDK 36, Gradle wrapper (included)
+- Building from source: JDK 17, Android SDK 37 (`platforms;android-37.0` + `build-tools;37.0.0`), Gradle wrapper 9.3.1 (included)
 
 ## Download
 
