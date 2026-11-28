@@ -82,6 +82,9 @@ android {
                 "META-INF/LGPL2.1",
                 "META-INF/*.kotlin_module",
                 "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                // JGit and jgit.http.apache both ship OSGi metadata under this path.
+                // OSGi descriptors are irrelevant on Android and only collide at merge time.
+                "OSGI-INF/**",
             )
         }
     }
