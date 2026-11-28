@@ -316,7 +316,7 @@ class GitService(private val projectRoot: File) {
             try {
                 git.checkout().setName(name).call()
             } catch (e: CheckoutConflictException) {
-                throw GitException("Checkout would overwrite local files: ${e.conflictingFiles.joinToString()}", e)
+                throw GitException("Checkout would overwrite local files: ${e.conflictingPaths.joinToString()}", e)
             } catch (e: GitAPIException) {
                 throw GitException("Cannot switch branch: ${GitErrorSanitizer.sanitize(e.message)}", e)
             }

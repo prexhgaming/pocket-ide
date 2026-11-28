@@ -3,6 +3,8 @@ package com.pocketide.core.workspace
 import com.pocketide.core.filesystem.FileSystemException
 import com.pocketide.core.filesystem.ProjectFileSystem
 import com.pocketide.core.filesystem.ZipImporter
+import com.pocketide.data.local.ProjectList
+import com.pocketide.data.local.ProjectRegistry
 import com.pocketide.domain.model.Project
 import kotlinx.serialization.json.Json
 import java.io.File

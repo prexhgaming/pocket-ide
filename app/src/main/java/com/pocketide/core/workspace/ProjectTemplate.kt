@@ -125,22 +125,23 @@ enum class ProjectTemplate(val id: String, val label: String) {
 
     abstract fun writeInto(fileSystem: ProjectFileSystem, projectName: String)
 
-    private fun readme(projectName: String, description: String): String =
-        """
-        |# $projectName
-        |
-        |$description
-        |
-        |Created with Pocket IDE.
-        |
-        |## Getting started
-        |
-        |1. Open the file tree and pick a file.
-        |2. Edit and save with the toolbar button.
-        |3. Open **Source control** to initialise a repository and commit your work.
-        |""".trimMargin()
-
     companion object {
         fun fromId(id: String): ProjectTemplate = entries.firstOrNull { it.id == id } ?: EMPTY
     }
 }
+
+/** Shared README content for the starter templates. */
+private fun readme(projectName: String, description: String): String =
+    """
+    |# $projectName
+    |
+    |$description
+    |
+    |Created with Pocket IDE.
+    |
+    |## Getting started
+    |
+    |1. Open the file tree and pick a file.
+    |2. Edit and save with the toolbar button.
+    |3. Open **Source control** to initialise a repository and commit your work.
+    |""".trimMargin()

@@ -35,3 +35,4 @@ signing.properties
 
 # Local agent/tool metadata
 .polydev/
+errs.txt

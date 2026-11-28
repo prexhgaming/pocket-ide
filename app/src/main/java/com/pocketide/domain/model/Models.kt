@@ -70,9 +70,11 @@ data class GitStatusSummary(
     val unstaged: List<GitFileStatus> = emptyList(),
     val hasRemote: Boolean = false,
     val remoteUrl: String? = null,
-    val isClean: Boolean get() = staged.isEmpty() && unstaged.isEmpty(),
-    val hasConflicts: Boolean get() = (staged + unstaged).any { it.state == GitFileState.CONFLICTING },
-)
+) {
+    val isClean: Boolean get() = staged.isEmpty() && unstaged.isEmpty()
+
+    val hasConflicts: Boolean get() = (staged + unstaged).any { it.state == GitFileState.CONFLICTING }
+}
 
 data class GitCommitInfo(
     val sha: String,
