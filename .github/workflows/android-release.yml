@@ -38,10 +38,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-36'
+          packages: 'platform-tools platforms;android-37'
 
       - name: Install build tools
-        run: sdkmanager --install "build-tools;36.0.0" "platforms;android-36"
+        run: sdkmanager --install "build-tools;37.0.0" "platforms;android-37"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -63,7 +63,7 @@ jobs:
           POCKETIDE_KEYSTORE_PASSWORD: ${{ secrets.POCKETIDE_KEYSTORE_PASSWORD }}
           POCKETIDE_KEY_ALIAS: ${{ secrets.POCKETIDE_KEY_ALIAS }}
           POCKETIDE_KEY_PASSWORD: ${{ secrets.POCKETIDE_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon --stacktrace assembleRelease
+        run: ./gradlew --no-daemon assembleRelease
 
       - name: Prepare APK
         run: |

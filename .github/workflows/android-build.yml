@@ -34,10 +34,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-36'
+          packages: 'platform-tools platforms;android-37'
 
       - name: Install build tools
-        run: sdkmanager --install "build-tools;36.0.0" "platforms;android-36"
+        run: sdkmanager --install "build-tools;37.0.0" "platforms;android-37"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -46,13 +46,13 @@ jobs:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
       - name: Unit tests
-        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest
+        run: ./gradlew --no-daemon testDebugUnitTest
 
       - name: Lint
-        run: ./gradlew --no-daemon --stacktrace lintDebug
+        run: ./gradlew --no-daemon lintDebug
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon --stacktrace assembleDebug
+        run: ./gradlew --no-daemon assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7

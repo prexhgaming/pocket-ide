@@ -14,12 +14,12 @@ val releaseKeystorePath: String? = System.getenv("POCKETIDE_KEYSTORE_PATH")
 
 android {
     namespace = "com.pocketide"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.pocketide"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"
 

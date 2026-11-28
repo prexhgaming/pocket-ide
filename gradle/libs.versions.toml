@@ -1,6 +1,6 @@
 [versions]
 # Toolchain — verified against Google Maven / Maven Central.
-agp = "8.13.2"
+agp = "9.1.1"
 kotlin = "2.4.21"
 javaVersion = "17"
 
